@@ -1,0 +1,108 @@
+/* CRE & Macro Dashboard. Colors, fonts, and header match the portfolio's styles.css. */
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --ink: #1a1a1a;
+  --muted: #6b6b6b;
+  --rule: #e0ddd8;
+  --bg: #faf9f7;
+  --accent: #1a3a5c;
+  --accent-lt: #e8edf2;
+  --border-badge: #c4d0db;
+  --serif: 'Playfair Display', Georgia, serif;
+  --sans: 'DM Sans', system-ui, sans-serif;
+}
+
+html {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--accent); font-weight: 500; text-decoration: none; }
+a:hover { text-decoration: underline; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+
+.container { max-width: 1280px; margin: 0 auto; padding: 0 2rem; }
+
+/* ── Header ── */
+.back-nav { padding: 1.2rem 0; border-bottom: 1px solid var(--rule); }
+.back-link { font-size: 0.82rem; color: var(--muted); letter-spacing: 0.04em; }
+.back-link:hover { color: var(--accent); text-decoration: none; }
+
+header { padding: 2.6rem 0 2rem; text-align: center; }
+.eyebrow {
+  font-size: 0.72rem; font-weight: 500; letter-spacing: 0.18em;
+  text-transform: uppercase; color: var(--muted); margin-bottom: 0.8rem;
+}
+h1 {
+  font-family: var(--serif); font-size: clamp(1.8rem, 4.5vw, 2.9rem);
+  font-weight: 700; line-height: 1.2; text-wrap: balance;
+}
+.meta { font-size: 0.85rem; letter-spacing: 0.04em; color: var(--muted); margin-top: 0.8rem; }
+
+/* ── Tabs: stay visible while scrolling; swipe sideways on phones ── */
+.tab-bar {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--bg); border-bottom: 1px solid var(--rule);
+}
+.tabs { display: flex; gap: 0.4rem; overflow-x: auto; scrollbar-width: none; }
+.tabs::-webkit-scrollbar { display: none; }
+.tabs button {
+  flex: none; padding: 0.75rem 1rem; cursor: pointer;
+  font: 500 0.92rem var(--sans); color: var(--muted);
+  background: none; border: 0; border-bottom: 3px solid transparent;
+}
+.tabs button:hover { color: var(--accent); }
+.tabs button:focus-visible { outline-offset: -3px; }
+.tabs button[aria-selected="true"] { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ── Charts: two per row, one per row on tablets and phones ── */
+.hint { font-size: 0.85rem; color: var(--muted); margin: 1.4rem 0 1rem; }
+[role="tabpanel"][hidden] { display: none; }
+.chart-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.4rem; }
+.chart-card {
+  min-width: 0; padding: 1.3rem 1.4rem 1.1rem;
+  background: white; border: 1px solid var(--rule); border-radius: 8px;
+}
+.chart-card--wide { grid-column: 1 / -1; }
+.chart-card h3 { font-family: var(--serif); font-size: 1.2rem; font-weight: 700; line-height: 1.3; }
+.chart-unit { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.7rem; }
+.chart-note { font-size: 0.78rem; line-height: 1.5; color: var(--muted); margin-top: 0.4rem; }
+
+/* Selected time window. Plotly marks it only with this fill color. */
+.updatemenu-button rect[style*="rgb(244, 250, 255)"] { fill: #d3dee8 !important; }
+
+/* ── Data table ── */
+.data-details { margin-top: 1.4rem; font-size: 0.88rem; }
+.data-details summary { cursor: pointer; color: var(--accent); font-weight: 500; }
+.table-scroll { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; margin-top: 0.8rem; }
+th {
+  text-align: left; font-size: 0.72rem; font-weight: 500; letter-spacing: 0.1em;
+  text-transform: uppercase; color: var(--muted);
+  padding: 0.5rem 0.8rem; border-bottom: 2px solid var(--rule);
+}
+td { padding: 0.45rem 0.8rem; border-bottom: 1px solid var(--rule); white-space: nowrap; }
+.number { text-align: right; font-variant-numeric: tabular-nums; }
+
+/* ── Footer ── */
+footer {
+  margin-top: 3rem; padding: 1.8rem 0; border-top: 1px solid var(--rule);
+  font-size: 0.8rem; line-height: 1.6; color: var(--muted);
+}
+footer p + p { margin-top: 0.6rem; }
+
+@media (max-width: 900px) {
+  .chart-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 600px) {
+  .container { padding: 0 1rem; }
+  .chart-card { padding: 1rem 0.8rem; }
+  header { padding: 2rem 0 1.5rem; }
+}

@@ -1,0 +1,61 @@
+# Rebuilds the dashboard with new FRED data and publishes it to GitHub Pages.
+name: Update dashboard
+
+on:
+  schedule:
+   - cron: "47 15 * * 1-5"  # weekdays, 9:47 am Central (10:47 am in summer): SOFR, CPI, jobs, PPI
+   - cron: "17 23 * * 1-5"  # weekdays, 5:17 pm Central (6:17 pm in summer): Treasuries, fed funds
+  workflow_dispatch:         # adds a "Run workflow" button on GitHub
+  push:                      # also runs when you change the code
+    branches: [main]
+    paths: ["src/**", "assets/**", "requirements.txt", ".github/workflows/update.yml"]
+
+permissions:
+  contents: write  # save the refreshed data to the repo
+  pages: write     # publish the page
+  id-token: write  # required by GitHub Pages
+
+concurrency:       # never run two updates at once
+  group: update-dashboard
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@v7
+
+      - name: Install Python
+        uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+
+      - name: Install packages
+        run: pip install -r requirements.txt
+
+      - name: Fetch data and build the page
+        run: python src/main.py
+        env:
+          FRED_API_KEY: ${{ secrets.FRED_API_KEY }}
+
+      - name: Save refreshed data
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data
+          git diff --cached --quiet || git commit -m "Update data"
+          git push
+
+      - name: Package the page
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: output
+
+      - name: Publish the page
+        id: deploy
+        uses: actions/deploy-pages@v5
