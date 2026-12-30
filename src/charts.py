@@ -125,6 +125,7 @@ def national_chart(
         labels={"plot_value": unit},
         category_orders={"indicator": indicators},
         color_discrete_sequence=COLORS,
+        render_mode="svg",
     )
     # meta carries extra details for page.py: the text under the chart, and
     # whether the chart takes the full row
@@ -186,7 +187,7 @@ def build_tabs(
     )
     inflation.add_hline(
         y=2, line_dash="dot", line_color="#6b6b6b", line_width=1,
-        annotation_text="Fed 2% goal", annotation_position="top left",
+        annotation_text="Fed 2% goal", annotation_position="bottom right",
     )
 
     macro = [
