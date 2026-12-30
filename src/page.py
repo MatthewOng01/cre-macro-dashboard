@@ -38,7 +38,7 @@ def chart_card(fig: go.Figure) -> str:
     )
     chart = fig.to_html(
         full_html=False, include_plotlyjs=False, default_width="100%",
-        config={"responsive": True, "displayModeBar": False},
+        config={"responsive": True, "displayModeBar": False, "showTips": False},
     )
     return f"""
 <article class="chart-card{' chart-card--wide' if wide else ''}">
@@ -112,6 +112,17 @@ def write_page(tabs: dict, tables: dict, root: Path) -> Path:
 <p class="hint">Click a name in a chart's legend to hide or show it. Double-click to show only that line.</p>
 {"".join(panels)}
 </main>
+<dialog class="tip" id="tip" aria-labelledby="tip-title">
+  <button type="button" class="tip-x" aria-label="Close">×</button>
+  <h2 id="tip-title">These charts are interactive</h2>
+  <ul>
+    <li><strong><span class="mouse">Click</span><span class="touch">Tap</span> a name below a chart</strong> to hide or show that line.</li>
+    <li><strong>Double-<span class="mouse">click</span><span class="touch">tap</span> a name</strong> to show only that line. Do it again to bring the others back.</li>
+    <li><strong>Use the buttons above a chart</strong>, such as 3Y or 1Y, to change the time period.</li>
+    <li><strong><span class="mouse">Hover over</span><span class="touch">Tap</span> a chart</strong> to see exact values.</li>
+  </ul>
+  <button type="button" class="tip-ok" autofocus>Got it</button>
+</dialog>
 <footer><div class="container">
   <p>This product uses the FRED® API but is not endorsed or certified by the Federal Reserve Bank of St. Louis.
   By using this page, you agree to be bound by the

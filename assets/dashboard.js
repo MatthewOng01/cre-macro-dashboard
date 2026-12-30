@@ -36,6 +36,17 @@
   window.addEventListener("hashchange", showFromLink);
   showFromLink();
 
+  // Popup on page load. Closes with either button, a click outside it, or Esc.
+  const tip = document.getElementById("tip");
+  tip.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => tip.close()));
+  tip.addEventListener("click", (e) => {
+    const box = tip.getBoundingClientRect();
+    const inside = e.clientX >= box.left && e.clientX <= box.right &&
+                   e.clientY >= box.top && e.clientY <= box.bottom;
+    if (!inside) tip.close();
+  });
+  tip.showModal();
+
   // On touch screens, dragging should scroll the page instead of zooming a chart
   if (window.matchMedia("(pointer: coarse)").matches) {
     document.querySelectorAll(".js-plotly-plot").forEach((c) => Plotly.relayout(c, { dragmode: false }));
